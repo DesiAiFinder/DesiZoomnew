@@ -31,8 +31,9 @@ said out loud, not read off a page.
 > Here — [open phone] this is what an order looks like on your side. It rings
 > like a text, you tap once to accept, tap again when it's ready. That's it.
 >
-> Diwali's about seven weeks out. If you want to be listed before that rush,
-> send me a photo of your menu on WhatsApp tonight and you'll be live tomorrow.
+> Sankranti and Pongal are about six weeks out — that's your catering season.
+> If you want to be listed before that, send me a photo of your menu on
+> WhatsApp tonight and you'll be live tomorrow.
 > I do the typing. Costs you nothing to try."
 
 Then **stop talking**. Let them ask something.

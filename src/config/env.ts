@@ -265,6 +265,13 @@ export const DESI_FESTIVALS: { name: string; date: string }[] = [
   { name: 'Dussehra',  date: '2026-10-20' },
   { name: 'Diwali',    date: '2026-11-08' },
   // 2027
+  // Sankranti and Pongal were missing, so after Diwali the banner jumped
+  // straight to Eid — "Eid is in 70 days" on 1 December, which is not a
+  // reason to do anything. For DFW's Telugu and Tamil families mid-January
+  // is the biggest weekend of the year, and it's the catering season.
+  { name: 'Sankranti', date: '2027-01-14' },
+  { name: 'Pongal',    date: '2027-01-14' },
+  { name: 'Republic Day', date: '2027-01-26' },
   { name: 'Eid',       date: '2027-02-09' },   // approximate — moon sighting
   { name: 'Holi',      date: '2027-03-22' },
   { name: 'Baisakhi',  date: '2027-04-14' },

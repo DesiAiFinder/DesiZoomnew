@@ -24,8 +24,8 @@ Subject: **Local high schooler built an app for the DFW desi community**
 >
 > We built it together over the past few months. It went live in July as
 > DesiZoom, and there are now [N] local businesses on it, mostly in Little Elm
-> and Frisco. Restaurants take pickup orders directly instead of paying 30% to
-> the delivery apps.
+> and Frisco. Restaurants take pickup orders directly, and keep their own
+> customers instead of renting them from a delivery app.
 >
 > I thought it might interest your listeners, especially heading into Diwali.
 > Happy to come in, or to answer questions however suits you.

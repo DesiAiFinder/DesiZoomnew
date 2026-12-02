@@ -169,7 +169,11 @@ def build():
         "Temple events, garba nights and which desi films are in theatres",
     ]
     business = [
-        "Keep 94% of every order — 6%, not the ~30% the delivery apps take",
+        # NOT "6% vs the ~30% delivery apps take". That compares our pickup
+        # rate to their DELIVERY rate. DoorDash pickup is also 6% (Uber Eats
+        # 7%), and this flyer goes into the hands of owners who know that.
+        # Being caught on one number costs more than the line gains.
+        "Keep 94% of every pickup order — 6%, card fees included",
         "Orders ring on your phone. Tap once to accept, once when ready",
         "Money goes straight to your bank — no monthly fee, no tablet, no contract",
         "Send us a photo of your menu and we'll set the whole thing up, free",

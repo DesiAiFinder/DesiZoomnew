@@ -71,10 +71,19 @@ export async function fetchForYou(city: string | string[], type?: string) {
     .select(POST_SELECT)
     .in('city', cityList(city))
     .eq('is_active', true)
+    // An event whose date has passed is not "for you". The home feed had no
+    // date filter at all, so on 1 December the first thing a visitor saw was
+    // a Halloween concert, badged FEATURED, followed by six Diwali listings.
+    // A page full of month-old events reads as an abandoned site — worse
+    // than an empty one, and it costs you the visitor permanently.
+    // Non-events (deals, housing, marketplace) have no event_date and must
+    // still pass, hence the `or`.
+    .or(`event_date.is.null,event_date.gte.${new Date(Date.now() - 12 * 3600_000).toISOString()}`)
     .order('created_at', { ascending: false })
     .limit(40);
   if (type) q = q.eq('type', type);
-  const { data } = await q;
+  const { data, error } = await q;
+  if (error) console.error('[feed] fetchForYou', error);
   return promotedSort(data ?? []);
 }
 
@@ -89,14 +98,21 @@ export async function fetchPostById(id: string) {
 }
 
 export async function fetchEvents(city: string | string[]) {
-  const { data } = await supabase
+  // Upcoming only, and 12 hours of grace so today's event still counts
+  // while it is happening. Without this the "Upcoming Events" rail sorted
+  // ascending by date and therefore led with the OLDEST event on the site —
+  // on 1 December it opened with 31 October.
+  const since = new Date(Date.now() - 12 * 3600_000).toISOString();
+  const { data, error } = await supabase
     .from('posts')
     .select(POST_SELECT)
     .in('city', cityList(city))
     .eq('type', 'event')
     .eq('is_active', true)
+    .gte('event_date', since)
     .order('event_date', { ascending: true })
     .limit(5);
+  if (error) console.error('[events] fetchEvents', error);
   return data ?? [];
 }
 
