@@ -210,9 +210,19 @@ function EventRow({ e }: { e: Post }) {
       <div style={{ flex: 1 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 4 }}>
           <span style={{ fontWeight: 700, fontSize: 15 }}>{e.title}</span>
+          {/* Three states, not two.
+              ticket_price_cents set  → we sell it here.
+              price set               → the organiser sells it elsewhere;
+                                        show their range ("$50–$2,500").
+              neither                 → genuinely free.
+              Treating "no ticket sold on DesiZoom" as "Free" told readers
+              an Imran Khan concert at $50–$2,500 was free to walk into.
+              A wrong price is worse than no price. */}
           {e.ticket_price_cents
             ? <span style={{ fontSize: 11, fontWeight: 800, background: '#e8f9ee', color: '#128c4b', padding: '2px 8px', borderRadius: 20 }}>${(e.ticket_price_cents / 100).toFixed(0)} ticket</span>
-            : <span style={{ fontSize: 11, fontWeight: 700, background: 'var(--blue-soft)', color: 'var(--blue-text)', padding: '2px 8px', borderRadius: 20 }}>Free</span>
+            : e.price
+              ? <span style={{ fontSize: 11, fontWeight: 800, background: '#e8f9ee', color: '#128c4b', padding: '2px 8px', borderRadius: 20 }}>{e.price}</span>
+              : <span style={{ fontSize: 11, fontWeight: 700, background: 'var(--blue-soft)', color: 'var(--blue-text)', padding: '2px 8px', borderRadius: 20 }}>Free</span>
           }
         </div>
         {e.description && <div style={{ fontSize: 13, color: 'var(--muted)', marginBottom: 6 }}>{e.description}</div>}
